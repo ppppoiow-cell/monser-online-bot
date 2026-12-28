@@ -29,11 +29,11 @@ def get_online():
         data, address = sock.recvfrom(4096)
         sock.close()
 
-        if len(data) < 11 or data[:4] != b"SAMP":
+        if len(data) < 13 or data[:4] != b"SAMP":
             return "Не удалось получить данные сервера."
 
-        players = struct.unpack_from("<H", data, 9)[0]
-        max_players = struct.unpack_from("<H", data, 11)[0]
+        players = struct.unpack_from("<H", data, 11)[0]
+        max_players = struct.unpack_from("<H", data, 13)[0]
 
         return (
             "🟢 MONSER ONLINE\n"
@@ -41,7 +41,7 @@ def get_online():
         )
 
     except Exception:
-        return "🔴 Сервер временно не отвечает на запрос."
+        return "🔴 Сервер временно не отвечает."
 
 print("MONSER VK BOT STARTED")
 
@@ -66,11 +66,10 @@ for event in longpoll.listen():
             )
 
         else:
-            answer = "Напиши /help, чтобы увидеть команды."
+            continue
 
         vk.messages.send(
             peer_id=peer_id,
             message=answer,
             random_id=0
         )
-  
