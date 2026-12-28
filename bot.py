@@ -52,13 +52,37 @@ def get_stats():
         "/online — онлайн сервера\n"
         "/ip — IP-адрес сервера\n"
         "/help — список команд\n"
-        "/stats — описание бота\n\n"
+        "/stats — описание бота\n"
+        "/rules — правила проекта\n\n"
         "🌐 Сервер: one.monser.ru:7777\n\n"
         "👨‍💻 Создатель бота:\n"
         "VK: https://vk.ru/vk_somowne\n"
         "NickName Monser: Gosha_Kochetnikov\n\n"
         "🏢 Сообщество MONSER BOT:\n"
         "https://vk.ru/monseronline"
+    )
+
+def get_rules():
+    return (
+        "⭐ MONSER — ПРАВИЛА ПРОЕКТА\n\n"
+        "📌 1. Игровой процесс\n"
+        "Запрещены читы, скрипты, использование багов,\n"
+        "убийства на спавне, нечестная прокачка,\n"
+        "выдача себя за администрацию и травля игроков.\n\n"
+        "📌 2. Игровой никнейм\n"
+        "Запрещены занятые, оскорбительные,\n"
+        "похожие на чужие и некорректные ники.\n\n"
+        "📌 3. Игровой чат\n"
+        "Запрещены оскорбления, мат, угрозы,\n"
+        "флуд, CAPS LOCK и реклама сторонних ресурсов.\n\n"
+        "📌 4. Администрация\n"
+        "Сообщайте о нарушениях через /report.\n"
+        "Запрещено мешать работе администрации.\n\n"
+        "📌 5. Репорт\n"
+        "Запрещены оскорбления, флуд,\n"
+        "нецензурная речь и оффтоп.\n\n"
+        "🌐 Полные правила:\n"
+        "https://forum.monser.ru/threads/pravila-proekta.161207/"
     )
 
 print("MONSER VK BOT STARTED")
@@ -78,6 +102,9 @@ for event in longpoll.listen():
         elif text == "/stats":
             answer = get_stats()
 
+        elif text == "/rules":
+            answer = get_rules()
+
         elif text == "/help":
             answer = (
                 "⭐ MONSER ONLINE BOT ⭐\n\n"
@@ -85,6 +112,7 @@ for event in longpoll.listen():
                 "/online — онлайн сервера\n"
                 "/ip — адрес сервера\n"
                 "/stats — описание бота\n"
+                "/rules — правила проекта\n"
                 "/help — помощь"
             )
 
