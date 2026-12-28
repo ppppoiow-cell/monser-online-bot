@@ -1,6 +1,9 @@
 name: Monser VK bot
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
