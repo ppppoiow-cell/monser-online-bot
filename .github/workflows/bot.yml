@@ -1,0 +1,11 @@
+name: Monser VK bot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start bot
+        run: echo "Monser VK bot started"
