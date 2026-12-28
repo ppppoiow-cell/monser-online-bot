@@ -32,8 +32,8 @@ def get_online():
         if len(data) < 13 or data[:4] != b"SAMP":
             return "Не удалось получить данные сервера."
 
-        players = struct.unpack_from("<H", data, 11)[0]
-        max_players = struct.unpack_from("<H", data, 13)[0]
+        players = struct.unpack_from("<H", data, 9)[0]
+        max_players = struct.unpack_from("<H", data, 11)[0]
 
         return (
             "🟢 MONSER ONLINE\n"
@@ -42,6 +42,24 @@ def get_online():
 
     except Exception:
         return "🔴 Сервер временно не отвечает."
+
+def get_stats():
+    return (
+        "⭐ MONSER ONLINE BOT ⭐\n\n"
+        "🤖 Информация о боте\n\n"
+        "Бот создан для сервера MONSER.\n\n"
+        "📌 Доступные команды:\n"
+        "/online — онлайн сервера\n"
+        "/ip — IP-адрес сервера\n"
+        "/help — список команд\n"
+        "/stats — описание бота\n\n"
+        "🌐 Сервер: one.monser.ru:7777\n\n"
+        "👨‍💻 Создатель бота:\n"
+        "VK: https://vk.ru/vk_somowne\n"
+        "NickName Monser: Gosha_Kochetnikov\n\n"
+        "🏢 Сообщество MONSER:\n"
+        "https://vk.ru/monseronline"
+    )
 
 print("MONSER VK BOT STARTED")
 
@@ -57,11 +75,16 @@ for event in longpoll.listen():
         elif text == "/ip":
             answer = f"IP сервера: {SERVER_IP}:{SERVER_PORT}"
 
+        elif text == "/stats":
+            answer = get_stats()
+
         elif text == "/help":
             answer = (
-                "⭐ MONSER ONLINE BOT\n\n"
-                "/online — проверить онлайн\n"
+                "⭐ MONSER ONLINE BOT ⭐\n\n"
+                "📌 Доступные команды:\n"
+                "/online — онлайн сервера\n"
                 "/ip — адрес сервера\n"
+                "/stats — описание бота\n"
                 "/help — помощь"
             )
 
