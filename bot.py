@@ -57,7 +57,7 @@ def get_stats():
         "👨‍💻 Создатель бота:\n"
         "VK: https://vk.ru/vk_somowne\n"
         "NickName Monser: Gosha_Kochetnikov\n\n"
-        "🏢 Сообщество MONSER:\n"
+        "🏢 Сообщество MONSER BOT:\n"
         "https://vk.ru/monseronline"
     )
 
