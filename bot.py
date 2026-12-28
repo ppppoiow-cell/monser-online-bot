@@ -3,7 +3,7 @@ import vk_api
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 
 TOKEN = os.environ["VK_TOKEN"]
-GROUP_ID = int(os.environ["VK_GROUP_ID"])
+GROUP_ID = int(os.environ["GROUP_ID"])
 
 vk_session = vk_api.VkApi(token=TOKEN)
 vk = vk_session.get_api()
