@@ -11,6 +11,15 @@ longpoll = VkBotLongPoll(vk_session, GROUP_ID)
 
 SERVER_IP = "one.monser.ru"
 SERVER_PORT = 7777
+from samp_query import SampQuery
+
+def get_online():
+    try:
+        server = SampQuery(SERVER_IP, SERVER_PORT)
+        info = server.get_info()
+        return f"🟢 MONSER ONLINE\nИгроков: {info.players}/{info.max_players}"
+    except Exception:
+        return "🔴 Не удалось получить онлайн сервера."
 
 for event in longpoll.listen():
     if event.type == VkBotEventType.MESSAGE_NEW:
@@ -19,7 +28,7 @@ for event in longpoll.listen():
         peer_id = message["peer_id"]
 
         if text == "/online":
-            answer = "Проверка онлайна MONSER SA-MP скоро будет доступна!"
+    answer = get_online()
         elif text == "/ip":
             answer = f"IP сервера: {SERVER_IP}:{SERVER_PORT}"
         elif text == "/help":
