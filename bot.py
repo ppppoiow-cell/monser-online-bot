@@ -10,7 +10,7 @@ from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 TOKEN = os.environ["VK_TOKEN"]
 GROUP_ID = int(os.environ["GROUP_ID"])
 
-SERVER_IP = "one.monser.ru"
+SERVER_IP = "185.71.66.13"
 SERVER_PORT = 7777
 
 ADMIN_IDS = [739100655]
