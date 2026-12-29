@@ -40,31 +40,38 @@ def is_admin(user_id):
 
 def get_online():
     try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        sock.settimeout(3)
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.settimeout(5)
 
-        packet = (
-            b"SAMP"
-            + socket.inet_aton(SERVER_IP)
-            + struct.pack("<H", SERVER_PORT)
-            + b"i"
-        )
+            packet = (
+                b"SAMP"
+                + socket.inet_aton(SERVER_IP)
+                + struct.pack("<H", SERVER_PORT)
+                + b"i"
+            )
 
-        sock.sendto(packet, (SERVER_IP, SERVER_PORT))
-        data, address = sock.recvfrom(4096)
-        sock.close()
+            sock.sendto(packet, (SERVER_IP, SERVER_PORT))
+            data, address = sock.recvfrom(4096)
 
-        if len(data) < 13 or data[:4] != b"SAMP":
-            return "Не удалось получить данные сервера."
+            if len(data) < 16:
+                return "🔴 Некорректный ответ сервера."
 
-        players = struct.unpack_from("<H", data, 9)[0]
-        maximum = struct.unpack_from("<H", data, 11)[0]
+            if data[:4] != b"SAMP" or data[10:11] != b"i":
+                return "🔴 Сервер вернул неизвестный ответ."
 
-        return f"🟢 MONSER ONLINE\nИгроков: {players}/{maximum}"
+            players = struct.unpack_from("<H", data, 12)[0]
+            maximum = struct.unpack_from("<H", data, 14)[0]
 
-    except Exception:
-        return "🔴 Сервер временно не отвечает."
+            return (
+                "🟢 MONSER ONLINE\n"
+                f"👥 Игроков: {players}/{maximum}"
+            )
 
+    except socket.timeout:
+        return "🔴 Сервер не ответил за 5 секунд."
+
+    except Exception as e:
+        return f"🔴 Ошибка получения онлайна: {e}"
 def get_stats():
     return (
         "⭐ MONSER ONLINE BOT ⭐\n\n"
